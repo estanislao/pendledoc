@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pendle Agent V5.6.0-TDYM — Documentação</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root {
+  --bg: #f7f5f0;
+  --bg2: #ffffff;
+  --line: #e9e3d6;
+  --line-soft: #efe9da;
+  --text: #14171e;
+  --muted: #6e6a60;
+  --subtle: #968d7d;
+  --primary: #2f6f5e;
+  --primary-soft: rgba(47, 111, 94, 0.08);
+  --accent: #c97b3f;
+  --accent-soft: rgba(201, 123, 63, 0.10);
+  --warn: #b06367;
+  --ok: #2f6f5e;
+  --blu: #3b6c8c;
+  --pendle: #0F6E56;
+  --pendle-dark: #085041;
+  --amber: #c97b3f;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Outfit', sans-serif;
+  --serif: 'DM Serif Display', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 400; line-height: 1.6; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 40px 32px 80px; position: relative; z-index: 1; }
+body::before {
+  content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 10% 5%, rgba(201, 123, 63, 0.05) 0%, transparent 35%),
+    radial-gradient(circle at 90% 60%, rgba(47, 111, 94, 0.04) 0%, transparent 35%);
+  z-index: 0;
+}
+
+/* ============ HEADER ============ */
+header { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 56px; }
+.brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+.hex-mark { width: 22px; height: 22px; background: var(--amber); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 700; font-size: 11px; color: #000; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 52px; line-height: 1.04; letter-spacing: -0.01em; color: var(--text); margin-bottom: 16px; }
+h1 em { color: var(--primary); font-style: normal; }
+.subtitle { font-size: 16.5px; color: var(--muted); max-width: 720px; line-height: 1.55; }
+.tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 22px; }
+.tag { font-family: var(--mono); font-size: 11.5px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.tag.primary { background: var(--primary-soft); color: var(--primary); border-color: rgba(47, 111, 94, 0.25); }
+.tag.accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(201, 123, 63, 0.25); }
+
+/* ============ TOC ============ */
+.toc { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 22px 26px; margin-bottom: 64px; box-shadow: 0 2px 8px rgba(0,0,0,0.025); }
+.toc h3 { font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.toc-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 14px; }
+.toc a { color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 9px; padding: 4px 0; font-size: 14px; }
+.toc a:hover { color: var(--primary); }
+.toc-num { font-family: var(--mono); font-size: 11px; color: var(--subtle); width: 22px; }
+.toc-marker { font-family: var(--mono); color: var(--accent); }
+
+/* ============ SECTIONS ============ */
+section { margin-bottom: 88px; scroll-margin-top: 30px; }
+.sect-label { font-family: var(--mono); font-size: 11.5px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; font-weight: 600; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1.05; letter-spacing: -0.005em; margin-bottom: 22px; color: var(--text); }
+h3 { font-family: var(--sans); font-weight: 600; font-size: 21px; margin: 30px 0 14px; letter-spacing: -0.005em; }
+h4 { font-family: var(--sans); font-weight: 600; font-size: 16px; margin: 18px 0 8px; color: var(--text); }
+p { margin-bottom: 14px; }
+p + p { margin-top: 12px; }
+a { color: var(--primary); }
+
+/* ============ CARDS / SURFACES ============ */
+.card { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+.card.lift { transition: transform 0.2s, box-shadow 0.2s; }
+.card.lift:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+.card h4 { margin-top: 0; }
+.card-row { display: grid; gap: 18px; }
+.cols-2 { grid-template-columns: 1fr 1fr; }
+.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 820px) {
+  .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; }
+  h1 { font-size: 38px; }
+  h2 { font-size: 28px; }
+}
+
+/* ============ CALLOUT ============ */
+.callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 22px 0; font-size: 14.5px; }
+.callout.primary { border-left-color: var(--primary); background: var(--primary-soft); }
+.callout strong { font-weight: 600; }
+
+/* ============ BENCH ============ */
+.bench { display: grid; grid-template-columns: 180px 1fr 80px; gap: 14px; align-items: center; padding: 8px 0; }
+.bench-label { font-size: 14px; color: var(--text); }
+.bench-track { height: 10px; background: var(--line-soft); border-radius: 6px; overflow: hidden; }
+.bench-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 6px; }
+.bench-val { font-family: var(--mono); font-size: 13.5px; font-weight: 500; color: var(--muted); text-align: right; }
+
+/* ============ KV ============ */
+.kv { display: grid; grid-template-columns: 170px 1fr; row-gap: 8px; column-gap: 18px; margin: 12px 0; }
+.kv dt { color: var(--muted); font-size: 13.5px; padding-bottom: 7px; border-bottom: 1px dashed var(--line); }
+.kv dd { margin: 0; padding-bottom: 7px; border-bottom: 1px dashed var(--line); font-size: 14px; font-family: var(--mono); font-weight: 500; }
+.kv dd code { background: var(--line-soft); padding: 1px 6px; border-radius: 4px; font-size: 13px; color: var(--accent); }
+
+/* ============ TIMELINE ============ */
+.timeline { list-style: none; padding: 0; margin: 24px 0 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 6px; width: 2px; background: var(--line); }
+.timeline li { position: relative; padding: 4px 0 22px 36px; }
+.timeline li::before { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--primary); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline h4 { margin: 4px 0 6px; font-size: 16px; }
+.timeline p { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+
+/* ============ FILE TREE ============ */
+pre.tree { background: #1a1a2e; color: #f4f4f5; padding: 24px 26px; border-radius: 12px; font-family: var(--mono); font-size: 13px; line-height: 1.65; overflow-x: auto; border: 1px solid #2a2a3e; }
+pre.tree .comment { color: #6e6a8e; font-style: italic; }
+pre.tree .dir { color: #c97b3f; font-weight: 500; }
+pre.tree .file { color: #b9f0e0; }
+pre.tree .key { color: #f59e0b; font-weight: 600; }
+
+/* ============ TABLE ============ */
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+table th { text-align: left; padding: 9px 12px; border-bottom: 1.5px solid var(--text); font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; color: var(--text); }
+table td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table tr:last-child td { border-bottom: none; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 11.5px; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+.b-green { background: var(--primary-soft); color: var(--primary); }
+.b-amber { background: var(--accent-soft); color: var(--accent); }
+.b-red   { background: rgba(176, 99, 103, 0.12); color: var(--warn); }
+.b-blue  { background: rgba(59, 108, 140, 0.12); color: var(--blu); }
+.b-gray  { background: var(--line-soft); color: var(--muted); }
+
+/* ============ ICONS (inline SVG) ============ */
+.ic { display: inline-block; width: 18px; height: 18px; vertical-align: middle; flex-shrink: 0; color: var(--accent); }
+.ic-l { width: 22px; height: 22px; }
+.title-icon { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 4px; color: var(--accent); }
+
+/* ============ TAB GROUPS ============ */
+.tab-detail { display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: start; padding: 26px 0; border-top: 1px solid var(--line); }
+.tab-detail:first-of-type { border-top: none; }
+.tab-side h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin-top: 0; line-height: 1.1; }
+.tab-side .tab-emoji { font-size: 28px; display: inline-block; margin-bottom: 4px; }
+.tab-desc { font-size: 15px; color: var(--muted); margin-bottom: 14px; }
+.tab-side dl { font-size: 13.5px; }
+.tab-side dt { color: var(--subtle); font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 10px; }
+.tab-side dd { color: var(--text); margin: 4px 0 0; }
+@media (max-width: 820px) {
+  .tab-detail { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* ============ Mermaid container ============ */
+.diagram { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 28px; margin: 28px 0; overflow-x: auto; }
+.mermaid { display: flex; justify-content: center; }
+.mermaid svg { max-width: 100%; height: auto; }
+
+/* ============ HEADER CARDS ============ */
+.hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; margin-top: 36px; }
+@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+
+.kpi-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.kpi-card .lbl { font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.kpi-card .val { font-family: var(--serif); font-size: 38px; line-height: 1; margin-top: 8px; color: var(--text); }
+.kpi-card .val .pct { color: var(--accent); font-size: 22px; vertical-align: top; margin-left: 2px; }
+.kpi-card .sub { font-size: 13px; color: var(--muted); margin-top: 6px; font-family: var(--mono); }
+
+/* ============ FOOTER ============ */
+footer { border-top: 1px solid var(--line); margin-top: 80px; padding-top: 28px; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--subtle); }
+
+/* ============ SMOOTH ANCHOR HIGHLIGHTING ============ */
+section:target { animation: flash 1s ease; }
+@keyframes flash { 0% { background: rgba(201, 123, 63, 0.07); } 100% { background: transparent; } }
+
+/* ============ STICKY TOC (desktop only) ============ */
+@media (min-width: 1100px) {
+  .toc { position: sticky; top: 18px; }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============================================= HEADER -->
+<header>
+  <div class="brand-row">
+    <span class="hex-mark">D</span>
+    <span>DollarUp · Documentação Técnica</span>
+    <span style="margin:0 6px;color:var(--line)">·</span>
+    <span>v5.6.0-TDYM</span>
+    <span style="margin:0 6px;color:var(--line)">·</span>
+    <span>2026-07-03</span>
+  </div>
+  <h1>Pendle Agent — Gerenciador de <em>PT yield</em> para DollarUp</h1>
+  <p class="subtitle">
+    Agente semi-autônomo que detecta oportunidades de yield em Pendle Finance (Arbitrum),
+    propõe recomendações de rotação de capital e executa via multisig Safe, com gates de
+    aprovação humana e modo LIVE/approval controlado por configuration.
+  </p>
+  <div class="tag-row">
+    <span class="tag primary">LIVE MODE</span>
+    <span class="tag">Arbitrum One</span>
+    <span class="tag">Pendle V2 · Pendle Router V3</span>
+    <span class="tag accent">Safe 1-de-3 Multisig</span>
+    <span class="tag">AI Advisor v2 (Claude)</span>
+    <span class="tag">APY médio 8–14%</span>
+  </div>
+
+  <div class="hero-grid">
+    <div class="card">
+      <h3 style="margin-top:0">Componentes-chave</h3>
+      <dl class="kv">
+        <dt>Diretório</dt><dd><code>/home/dollarup/apps/pendle-agent</code></dd>
+        <dt>Runtime</dt><dd>Python 3.11 + FastAPI + Web3 v7 + safe-eth-py</dd>
+        <dt>API HTTP</dt><dd><code>http://localhost:8002</code> · pendle-api</dd>
+        <dt>Agente loop</dt><dd><code>main.py</code> · 60–600s interval · systemd</dd>
+        <dt>Database</dt><dd>PostgreSQL · <code>pendle_recommendations</code> + <code>pendle_executions</code></dd>
+        <dt>Frontend</dt><dd><code>pendle.html</code> em <code>var/www/dollarup.io</code></dd>
+      </dl>
+    </div>
+    <div class="kpi-card">
+      <div class="lbl">Ciclo de decisão</div>
+      <div class="val">10<span class="pct">min</span></div>
+      <div class="sub">risk_tolerance = 0.55 · auto_execute = false</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================= TOC -->
+<nav class="toc">
+  <h3>Sumário</h3>
+  <ul class="toc-list">
+    <li><a href="#sec-oque"><span class="toc-num">01</span><span class="toc-marker">›</span>O que é o Pendle Agent</a></li>
+    <li><a href="#sec-how"><span class="toc-num">02</span><span class="toc-marker">›</span>Como funciona</a></li>
+    <li><a href="#sec-tabs"><span class="toc-num">03</span><span class="toc-marker">›</span>Funcionalidades por aba</a></li>
+    <li><a href="#sec-arch"><span class="toc-num">04</span><span class="toc-marker">›</span>Arquitetura técnica</a></li>
+    <li><a href="#sec-files"><span class="toc-num">05</span><span class="toc-marker">›</span>Sistema de arquivos</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================= SEC 1 -->
+<section id="sec-oque">
+  <div class="sect-label">01 · Visão geral</div>
+  <h2>O que é o Pendle Agent</h2>
+  <p>
+    O <strong>Pendle Agent</strong> é um sistema autônomo de gestão de capital implantado em
+    <code>/home/dollarup/apps/pendle-agent/</code> que automatiza a alocação de stablecoins em
+    Pendle Finance (Arbitrum One), um protocolo DeFi de <em>fixed-yield</em> via tokens PT
+    (Principal Tokens) e YT (Yield Tokens).
+  </p>
+  <p>
+    Diferente de bots puramente automáticos, o agente foi projetado em modo <strong>LIVE com gate
+    humano</strong> — cada recomendação gerada pelo ciclo de decisão precisa de aprovação
+    explícita via dashboard (<code>pendle.html</code>) antes de ser executada on-chain via
+    multisig Safe.
+  </p>
+
+  <div class="callout">
+    <strong>Princípio:</strong> <em>auto-detect → human-approve → on-chain execute</em>.
+    O agente faz 80% do trabalho pesado (detecção + cálculo + simulação) e o humano valida
+    a decisão final em ambiente de 3 estágios (Recomendação → Overview → Negociação).
+  </div>
+
+  <h3 style="margin-top:32px">Capacidades principais</h3>
+  <div class="card-row cols-3">
+    <div class="card lift">
+      <div class="title-icon">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <h4 style="margin:0">Auto-discovery de mercados</h4>
+      </div>
+      <p style="font-size:14px;color:var(--muted)">Varrer todos os PTs ativos em Arbitrum, calcular implied APY, days-to-maturity, liquidez e breakout de regimes. Resultado: tabela ranqueada.</p>
+    </div>
+    <div class="card lift">
+      <div class="title-icon">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        <h4 style="margin:0">Análise quantitativa + Claude V2</h4>
+      </div>
+      <p style="font-size:14px;color:var(--muted)">Combina modelos quant (regime, spread, liquidez) com Claude AI Advisor v2 para classificação textual de tese / counter-arguments.</p>
+    </div>
+    <div class="card lift">
+      <div class="title-icon">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"></path></svg>
+        <h4 style="margin:0">Execução multisig via Safe</h4>
+      </div>
+      <p style="font-size:14px;color:var(--muted)">Todas as TXs passam por Safe 1-de-3 multisig (<code>0xBD20…ecE3</code>). Approves, swaps e deposits são built, signed e executados com rollback.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:32px">Modo de operação</h3>
+  <div class="card-row cols-2">
+    <div class="card">
+      <h4 style="margin-top:0">LIVE (produção) — atual</h4>
+      <dl class="kv">
+        <dt>Modo</dt><dd><code>auto_execute = false</code></dd>
+        <dt>Intervalo</dt><dd><code>interval_secs = 600</code></dd>
+        <dt>Risk tolerance</dt><dd><code>0.55</code> (moderado)</dd>
+        <dt>Auto discovery</dt><dd>Habilitado · top-N mercados</dd>
+        <dt>AI Advisor</dt><dd>Claude V2 ativo</dd>
+        <dt>Execução</dt><dd>✅ humana via UI</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">APPROVAL (recomendado)</h4>
+      <dl class="kv">
+        <dt>Modo</dt><dd><code>OPERATION_MODE = 'approval'</code></dd>
+        <dt>Auto-execute</dt><dd>Só após Approved → Executed</dd>
+        <dt>Rollback</dt><dd>deposit_morpho_partial em caso de erro</dd>
+        <dt>APY floor</dt><dd>≥ 8% sugerido (configurável)</dd>
+        <dt>Days floor</dt><dd>≥ 30 dias (evitar weekly rotação)</dd>
+        <dt>Cap por rec</dt><dd>≤ balance_safe_usdt</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================= SEC 2 -->
+<section id="sec-how">
+  <div class="sect-label">02 · Operação</div>
+  <h2>Como funciona</h2>
+  <p>
+    O agente opera em 4 fases por ciclo (a cada <code>interval_secs</code>):
+    <strong>coleta → análise → recomendação → execução</strong>. Cada fase tem entradas, saídas
+    bem definidas, e armazenam evidência no PostgreSQL.
+  </p>
+
+  <h3 style="margin-top:26px">Ciclo de decisão</h3>
+  <ol class="timeline">
+    <li>
+      <h4>Coleta · <code>agent/data/</code> + RPC</h4>
+      <p>Snapshot de PTs Pendle V2 via REST API (<code>api-v2.pendle.finance</code>). Atualiza <code>protocol_balances</code>, <code>dollarup_balances</code> e book de mercado com APY implícito, liquidity score e days-to-maturity.</p>
+    </li>
+    <li>
+      <h4>Análise · <code>agent/ai_advisor_v2.py</code> + <code>risk/</code></h4>
+      <p>Cada mercado recebe classificação de regime (FIXED / VARIABLE / ROLLOVER), score de risco e parecer textual Claude V2. Apenas mercados com score ≥ threshold entram no próximo estágio.</p>
+    </li>
+    <li>
+      <h4>Recomendação · <code>negotiation_engine.py</code></h4>
+      <p>Engenheiro de negociação compara melhor mercado atual vs. novo mercado candidato, computa spread líquido (após gas + slippage), e emite <code>recommendations</code> com <code>action = BUY | SWAP | HOLD_NO_OP</code>. Recs com spread positivo viram linhas em <code>pendle_recommendations</code>.</p>
+    </li>
+    <li>
+      <h4>Execução · <code>pendle_api.py</code> → <code>safe_executor.py</code></h4>
+      <p>Após aprovação via UI (botão Aprovar → Trocar), <code>POST /pendle-api/recommendations/{id}/exec</code> orquestra: withdraw_morpho (se aplicável) → swap Pendle SDK → execute TX via Safe → confirmar receipt.status==1 → atualizar DB.</p>
+    </li>
+  </ol>
+
+  <h3 style="margin-top:38px">Diagrama de fluxo end-to-end</h3>
+  <div class="diagram">
+    <div class="mermaid">
+flowchart LR
+  subgraph ext[Fontes externas]
+    PENDLE[Pendle V2 REST API]
+    ALCH[Alchemy RPC Arbitrum]
+    CLAUDE[Anthropic Claude V2]
+  end
+
+  subgraph agent[Agente em ciclo · /agent/]
+    DISCOVERY[auto_discovery.py]
+    ANALYTICS[analytics/ + risk/]
+    NEGO[negotiation_engine.py]
+    MAIN[main.py decision loop]
+  end
+
+  subgraph api[Camada de API · :8002]
+    PENDLEAPI[pendle_api.py]
+    SAFEEXEC[safe_executor.py]
+  end
+
+  subgraph ui[UI/UX]
+    HTML[pendle.html]
+    USER[Humano gate]
+  end
+
+  subgraph chain[On-chain · Arbitrum One]
+    SAFE[Safe 0xBD20…ecE3<br/>1-de-3 multisig]
+    PT[PT-sUSDai-OCT2026<br/>Morfho vault]
+  end
+
+  PENDLE --> DISCOVERY
+  ALCH --> DISCOVERY
+  ALCH --> SAFEEXEC
+  DISCOVERY --> ANALYTICS
+  ANALYTICS --> NEGO
+  ANALYTICS --> CLAUDE
+  CLAUDE --> NEGO
+  NEGO --> MAIN
+  MAIN -->|INSERT| DB[(pendle_recommendations<br/>PostgreSQL)]
+  DB --> PENDLEAPI
+  HTML -->|GET| PENDLEAPI
+  USER -->|POST approve| HTML
+  HTML -->|POST exec| PENDLEAPI
+  PENDLEAPI --> SAFEEXEC
+  SAFEEXEC -->|withdraw +<br/>swap + execute| SAFE
+  SAFE -->|on-chain TX| PT
+    </div>
+  </div>
+
+  <div class="callout primary">
+    <strong>Pipeline &lt;30min:</strong> coleta RPC (~2s) → análise quant + Claude (~5s) →
+    recomendação DB (~50ms) → aprovação humana (variável) → swap Pendle SDK + TX Safe
+    (~30s on-chain, bloco Arbitrum). Logs em <code>logs/agent.log</code>.
+  </div>
+</section>
+
+<!-- ============================================= SEC 3 -->
+<section id="sec-tabs">
+  <div class="sect-label">03 · UI/UX</div>
+  <h2>Funcionalidades por aba</h2>
+  <p>
+    O dashboard <code>pendle.html</code> (em <code>/var/www/dollarup.io/</code>) tem 7 abas
+    principais + Chart panel. Cada aba serve um papel no fluxo decisório.
+  </p>
+
+  <!-- TAB 1 -->
+  <article class="tab-detail">
+    <aside class="tab-side">
+      <div class="tab-emoji">📊</div>
+      <h3>Portfólio</h3>
+      <p class="tab-desc">Visão holística do AUM em tempo real. Atualiza a cada 60s automaticamente.</p>
+      <dt>Endpoint</dt>
+      <dd><code>loadPortfolio()</code></dd>
+      <dt>Refresh</dt>
+      <dd>setInterval 60s</dd>
+      <dt>Cards</dt>
+      <dd>Pendle · Morpho · Nexo · OKX · Wallet</dd>
+    </aside>
+    <div>
+      <h4>O que mostra</h4>
+      <table>
+        <tr><th>Card</th><th>Fonte de dado</th><th>Refresh</th></tr>
+        <tr><td><strong>Pendle Finance</strong> · slider de PTs ativos</td><td><code>GET /api/v1/pendle/positions</code></td><td>60s</td></tr>
+        <tr><td><strong>Morpho</strong> · capital ocioso (idle)</td><td><code>GET /api/v1/monitor/dashboard</code></td><td>60s</td></tr>
+        <tr><td><strong>Nexo</strong> · USDT alocado</td><td><code>GET /api/v1/nexo/balance</code></td><td>60s</td></tr>
+        <tr><td><strong>OKX</strong> · breakdown Earn por ativo</td><td><code>GET /api/v1/monitor/balances/okx</code></td><td>60s</td></tr>
+        <tr><td><strong>Wallet</strong> · saldo livre + gas ETH</td><td><code>GET /api/v1/monitor/dashboard</code></td><td>60s</td></tr>
+      </table>
+      <h4>Por que é a primeira aba</h4>
+      <p>É o "estado da arte" — antes de agir, vê-se o que já está alocado e onde estão as oportunidades (Morpho idle ≥ $10 aciona o sweep automático, _MORPHO_THRESHOLD).</p>
+    </div>
+  </article>
+
+  <!-- TAB 2 -->
+  <article class="tab-detail">
+    <aside class="tab-side">
+      <div class="tab-emoji">⚖️</div>
+      <h3>Negociações</h3>
+      <p class="tab-desc">Sub-abas <strong>COMPRAR</strong> (entrar em novo PT) e <strong>ROTACIONAR</strong> (sair de PT antigo + entrar em novo). É onde a ação acontece.</p>
+      <dt>Endpoints</dt>
+      <dd><code>pendle-api/recommendations<br/>pendle-api/negotiation/history</code></dd>
+      <dt>Buttons</dt>
+      <dd>Aprovar · Rejeitar · Editar (apenas BUY)</dd>
+    </aside>
+    <div>
+      <h4>Cards sintéticos</h4>
+      <p>Cada rec aprovada vira um <em>synthetic card</em> mostrando o deal: pool_symbol, APY candidato, spread líquido, valor sugerido, gas estimado. Filtros por tipo e por símbolo. Dedupe por <code>pool_symbol</code> (evita pool repetido).</p>
+      <h4>Botão Aprovar → Rec → Overview</h4>
+      <p>Aprovar move <code>status: pending → approved</code>. Overview mostra decomposição completa da TX (slippage, gas, valor líquido esperado). Botão <strong>EXECUTAR</strong> dispara <code>POST /exec</code>.</p>
+      <div class="callout"><strong>Hot path:</strong> este é o único caminho que dispara transação on-chain. Triple-gate: status, decisão humana, e TX simulada via RPC dry-run antes do execute de verdade.</div>
+    </div>
+  </article>
+
+  <!-- TAB 3 -->
+  <article class="tab-detail">
+    <aside class="tab-side">
+      <div class="tab-emoji">📈</div>
+      <h3>Overview</h3>
+      <p class="tab-desc">Métricas globais: AUM, % em PT, rendimento implícito, confiança. Mostra o "score card" diário.</p>
+      <dt>Endpoint</dt>
+      <dd><code>loadOverview()</code></dd>
+      <dt>Refresh</dt>
+      <dd>30s</dd>
+    </aside>
+    <div>
+      <h4>Cards de métrica</h4>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>AUM</strong> — soma de pendle + USDT wallet + safes</li>
+        <li style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>% Alocado em PT</strong> — fração do AUM em PTs Pendle</li>
+        <li style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>Rendimento implícito</strong> — soma de (PT × (1 − pt_price)) em USD</li>
+        <li style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>Confiança %</strong> — média ponderada dos scores V2 dos PTs alocados</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- TAB 4 -->
+  <article class="tab-detail">
+    <aside class="tab-side">
+      <div class="tab-emoji">📋</div>
+      <h3>Recomendações</h3>
+      <p class="tab-desc">Tabela tabular de TODAS as recs (status pending, approved, executed, rejected, expired, skipped). Filtros por status, ação e mercado.</p>
+      <dt>Endpoint</dt>
+      <dd><code>GET /pendle-api/recommendations?status=…</code></dd>
+      <dt>Refresh</dt>
+      <dd>60s</dd>
+    </aside>
+    <div>
+      <h4>Colunas</h4>
+      <table>
+        <tr><th>Status</th><th>Badge</th></tr>
+        <tr><td><span class="badge b-amber">pending</span></td><td>Aguardando decisão</td></tr>
+        <tr><td><span class="badge b-blue">approved</span></td><td>Aprovado, aguardando execução</td></tr>
+        <tr><td><span class="badge b-green">executed</span></td><td>Executada on-chain com sucesso</td></tr>
+        <tr><td><span class="badge b-red">rejected</span></td><td>Rejeitada manualmente</td></tr>
+        <tr><td><span class="badge b-gray">expired</span></td><td>Venceu (maturity passou)</td></tr>
+        <tr><td><span class="badge b-gray">skipped</span></td><td>Mercado portfolio/synthetic inválido (LIMPEZA 2026-06-30)</td></tr>
+      </table>
+      <h4>Ações</h4>
+      <p>Click em linha expande detalhes: spread, gas, slippage estimado, link Arbiscan, lucratividade líquida.</p>
+    </div>
+  </article>
+
+  <!-- TAB 5 -->
+  <article class="tab-detail">
+    <aside class="tab-side">
+      <div class="tab-emoji">🪙</div>
+      <h3>Mercados</h3>
+      <p class="tab-desc">Lista de todos os PT markets ativos no Pendle V2 Arbitrum, com métricas de fixed-yield, implied APY, days-to-maturity e liquidity.</p>
+      <dt>Endpoint</dt>
+      <dd><code>GET /pendle-api/markets</code> + <code>GET /pendle-api/snapshots</code></dd>
+    </aside>
+    <div>
+      <h4>Métricas exibidas</h4>
+      <ul>
+        <li><strong>fixed_apy</strong> — APY lockado no PT até maturity</li>
+        <li><strong>implied_apy</strong> — APY se carregar do zero até maturity</li>
+        <li><strong>days_to_maturity</strong> — count-down até redeem</li>
+        <li><strong>liquidity</strong> — USD disponível no orderbook</li>
+        <li><strong>regime</strong> — FIXED / VARIABLE / ROLLOVER (analítico)</li>
+      </ul>
+      <h4>Seleção para negociação</h4>
+      <p>Mercados com badge <span class="badge b-green">CANDIDATE</span> são os que aparecerão nas próximas recoms. Limitado por top-N+threshold APY.</p>
+    </div>
+  </article>
+
+  <!-- TAB 6 -->
+  <article class="tab-detail">
+    <aside class="tab-side">
+      <div class="tab-emoji">🔍</div>
+      <h3>Descobertas</h3>
+      <p class="tab-desc">Markets newly-spotted e ação automática. Diferente de Mercados (que mostra o todo), esta aba só mostra o que mudou na última varredura.</p>
+      <dt>Endpoint</dt>
+      <dd><code>pendle-api/discovery</code></dd>
+    </aside>
+    <div>
+      <h4>O que lista</h4>
+      <p>Eventos de discovery: novo PT detectado, mudança de regime, OT para rollover, queda de APY relevante. Cada linha tem sugestão de ação; um botão leva direto para "ROTACIONAR" com a rec pré-preenchida.</p>
+      <h4>Pendência conhecida</h4>
+      <p>Atualmente exibe apenas discovery events dos últimos 7 dias. Histórico completo em <code>agent/risk/storage/</code> mas ainda não exposto.</p>
+    </div>
+  </article>
+
+  <!-- TAB 7 -->
+  <article class="tab-detail">
+    <aside class="tab-side">
+      <div class="tab-emoji">⚙️</div>
+      <h3>Configurações</h3>
+      <p class="tab-desc">Controles administrativos do agente. NÃO recomendado alterar em produção.</p>
+      <dt>Endpoint</dt>
+      <dd><code>POST /pendle-api/settings</code></dd>
+    </aside>
+    <div>
+      <h4>Settings disponíveis</h4>
+      <table>
+        <tr><th>Setting</th><th>Default</th><th>Função</th></tr>
+        <tr><td><code>pendle_risk_tolerance</code></td><td><code>0.55</code></td><td>Score mínimo p/ gerar rec</td></tr>
+        <tr><td><code>pendle_update_interval_secs</code></td><td><code>600</code></td><td>Frequência do ciclo de decisão</td></tr>
+        <tr><td><code>pendle_auto_execute</code></td><td><code>false</code></td><td>Se true, executa automaticamente após aprovação</td></tr>
+      </table>
+      <div class="callout"><strong>Live 2026-07-03:</strong> <code>auto_execute=False</code> e <code>interval_secs=600</code>. Toda decisão é triple-gate (recomendação → aprovação → execução).</div>
+    </div>
+  </article>
+
+  <!-- Chart panel aside -->
+  <article class="tab-detail">
+    <aside class="tab-side">
+      <div class="tab-emoji">📉</div>
+      <h3>Chart PT</h3>
+      <p class="tab-desc">Painel embutido em Recomendações. Gráfico de PT_price ao longo do tempo para o mercado selecionado.</p>
+      <dt>Endpoint</dt>
+      <dd><code>loadChart(market_address)</code></dd>
+    </aside>
+    <div>
+      <h4>Como usar</h4>
+      <p>Selecione um mercado no dropdown, e o Chart.js renderiza histórico de pt_price (em dias). Linhas guias horizontais em maturity_apy e implied_apy ajudam a contextualizar.</p>
+      <h4>Trocar fonte</h4>
+      <p>Hoje usa <code>pendle-api/snapshots</code>. Migração futura: <code>Pendle Analytics API</code> para histórico mais longo.</p>
+    </div>
+  </article>
+</section>
+
+<!-- ============================================= SEC 4 -->
+<section id="sec-arch">
+  <div class="sect-label">04 · Arquitetura técnica</div>
+  <h2>Arquitetura técnica</h2>
+  <p>
+    Stack focada em <em>auditabilidade</em> e <em>rollback</em>. Cada TX passa por 3 camadas
+    (recommendation → approval → execution) com persistência de evidência no PostgreSQL.
+  </p>
+
+  <h3>Camadas</h3>
+  <div class="card-row cols-3">
+    <div class="card">
+      <h4 style="margin-top:0;font-size:15px">1 · Coleta</h4>
+      <dl class="kv">
+        <dt>Pendle V2 REST</dt><dd><code>api-v2.pendle.finance</code></dd>
+        <dt>Alchemy RPC</dt><dd><code>arb-mainnet.g.alchemy.com</code></dd>
+        <dt>PostgreSQL</dt><dd><code>pendle_db</code> schema</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;font-size:15px">2 · Decisão</h4>
+      <dl class="kv">
+        <dt>main.py loop</dt><dd>10min intervalo</dd>
+        <dt>Claude V2</dt><dd>Análise textual</dd>
+        <dt>Risk engine</dt><dd>Quant score 0–1</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;font-size:15px">3 · Execução</h4>
+      <dl class="kv">
+        <dt>Safe 1-de-3</dt><dd><code>0xBD20…ecE3</code></dd>
+        <dt>safe-eth-py</dt><dd>v7.21 · build_multisig_tx</dd>
+        <dt>Pendle SDK</dt><dd>v3 swap calldata</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h3>Fluxo de uma execução típica (rec BUY)</h3>
+  <ol class="timeline">
+    <li>
+      <h4>1. Snapshot do alvo</h4>
+      <p>main.py detecta candidato melhor que holding atual. <code>recommendations</code> insere linha <code>status=pending</code>.</p>
+    </li>
+    <li>
+      <h4>2. Frontend puxa rec</h4>
+      <p>UI faz <code>GET /pendle-api/recommendations?status=pending</code>. Mostra card com Pool_symbol, APY, spread líquido.</p>
+    </li>
+    <li>
+      <h4>3. Humano aprova</h4>
+      <p>Click em "Aprovar" → <code>POST /recommendations/{id}/approve</code>. Status: <code>pending → approved</code>. Loga <code>approved_by = wallet_address</code>.</p>
+    </li>
+    <li>
+      <h4>4. Humano decide executar</h4>
+      <p>Click em "Executar" no card aprovado → <code>POST /recommendations/{id}/exec</code>. Frontend mostra modal de progresso.</p>
+    </li>
+    <li>
+      <h4>5. Backend orquestra</h4>
+      <p><code>pendle_api.py</code> chama <code>safe_executor.execute_transaction()</code>. safe_executor usa <code>safe.build_multisig_tx → safe_tx.sign(WALLET_KEY) → safe_tx.execute(gas, gas_price)</code>.</p>
+    </li>
+    <li>
+      <h4>6. Pendle SDK gera calldata</h4>
+      <p><code>pendle_sdk.py</code> chama <code>POST /core/v3/42161/sdk/42161/convert</code> com tokenIn/amountIn/receiver/PT. Recebe <code>data</code> e <code>amountOut</code>.</p>
+    </li>
+    <li>
+      <h4>7. TX on-chain</h4>
+      <p>Safe assina payload, envia TX Arbitrum. Espera 5 blocos (~30s). Se <code>receipt.status == 1</code>: status da rec → <code>executed</code>. Se falha: rollback <code>deposit_morpho_partial</code> e status → <code>failed</code>.</p>
+    </li>
+  </ol>
+
+  <h3 style="margin-top:38px">Schema simplificado</h3>
+  <div class="diagram">
+<pre style="font-family:var(--mono);font-size:13px;line-height:1.7;margin:0;color:var(--text)">
+<span style="color:var(--accent)">pendle_recommendations</span> (PostgreSQL · public schema)
+─────────────────────────────────────────────────────────────
+  id               SERIAL PRIMARY KEY
+  created_at       TIMESTAMPTZ DEFAULT NOW()
+  pool_address     VARCHAR(66)         — market_address ou pt_address
+  pool_symbol      VARCHAR(64)         — ex: "PT-sUSDai-OCT2026"
+  action           VARCHAR(16)         — BUY | SWAP | HOLD_NO_OP
+  status           VARCHAR(16)         — pending|approved|executed|rejected|expired|skipped
+  amount_to_rebalance_usd  NUMERIC(20,6)
+  expected_apy     NUMERIC(10,4)
+  spread_bps       INTEGER             — basis points de spread líquido
+  analysis_payload JSONB               — regime, risk_score, claude_v2_advice
+  approved_at      TIMESTAMPTZ
+  approved_by      VARCHAR(66)         — wallet address
+  executed_at      TIMESTAMPTZ
+  tx_hash          VARCHAR(66)
+  exec_source      VARCHAR(16)         — "manual" | "auto"
+  ── INDEX ── (status, created_at DESC), (pool_address)
+
+<span style="color:var(--accent)">pendle_executions</span>
+─────────────────────────────────────────────────────────────
+  id               SERIAL PRIMARY KEY
+  rec_id           INTEGER FK → pendle_recommendations
+  tx_hash          VARCHAR(66)
+  gas_used         BIGINT
+  pt_balance_after NUMERIC(40,18)
+  executed_at      TIMESTAMPTZ</pre>
+  </div>
+
+  <h3 style="margin-top:38px">Endereços on-chain-chave</h3>
+  <table>
+    <tr><th>Função</th><th>Endereço</th></tr>
+    <tr><td>Pendle Safe (multisig 1-de-3)</td><td><code>0xBD20A8962B98633f8FC7728F815789b7a90aecE3</code></td></tr>
+    <tr><td>Pendle Router V3</td><td><code>0x00000000005BBB0EF59571E58418F9a4357b68A0</code></td></tr>
+    <tr><td>Pendle Aggregator (SDK target)</td><td><code>0x888888888889758F76e7103c6CbF23ABbF58F946</code></td></tr>
+    <tr><td>KyberSwap Router</td><td><code>0x6131B5fae19EA4f9D964eAc0408E4408b66337b5</code></td></tr>
+    <tr><td>Morpho Vault (bridge USDT→PT)</td><td><code>0x7e97fa6893871A2751B5fE961978DCCb2c201E65</code></td></tr>
+    <tr><td>PT-sUSDai-OCT2026</td><td><code>0xb459db106f645d698e74027eef6019a26a0675cc</code></td></tr>
+    <tr><td>PT-sUSDai-OCT2026 market</td><td><code>0xcbf629c8d396b1261f81f55175afa010e94787d8</code></td></tr>
+    <tr><td>USDT Arbitrum One</td><td><code>0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9</code></td></tr>
+    <tr><td>USDC Arbitrum One</td><td><code>0xaf88d065e77c8cC2239327C5EDb3A432268e5831</code></td></tr>
+  </table>
+</section>
+
+<!-- ============================================= SEC 5 -->
+<section id="sec-files">
+  <div class="sect-label">05 · Sistema de arquivos</div>
+  <h2>Sistema de arquivos</h2>
+  <p>
+    Estrutura completa em produção em <code>174.138.77.157</code>. Apenas arquivos-chave são
+    listados — backups <code>*.bak*</code> são omitidos (existem em cada arquivo patchado).
+  </p>
+
+  <div class="diagram">
+<pre class="tree">
+/home/dollarup/apps/pendle-agent/                    <span class="comment"># raiz do agente</span>
+├── <span class="dir">agent/</span>                                <span class="comment"># todo o source Python</span>
+│   ├── <span class="key">main.py</span>                          <span class="comment"># 43k bytes · loop principal · ciclo decisão 10min · morpho_sweep trigger</span>
+│   ├── <span class="key">pendle_sdk.py</span>                    <span class="comment"># wrapper Pendle V3 SDK</span>
+│   ├── <span class="key">auto_discovery.py</span>                <span class="comment"># varredura de mercados Pendle</span>
+│   ├── <span class="key">negotiation_engine.py</span>            <span class="comment"># lógica de recomendação BUY/SWAP/HOLD</span>
+│   ├── <span class="key">negotiation_worker.py</span>            <span class="comment"># skeleton-recs (portfolio→skipped)</span>
+│   ├── <span class="key">ai_advisor_v2.py</span>                <span class="comment"># chamada Claude AI Advisor</span>
+│   ├── <span class="key">rollover_detector.py</span>             <span class="comment"># detecção automática de rollover de PT</span>
+│   ├── <span class="key">ai_schedule.py</span>                  <span class="comment"># scheduler AI tasks</span>
+│   ├── <span class="key">estrategia_ajustes.py</span>            <span class="comment"># 22k · tuning dos parâmetros pelo histórico</span>
+│   ├── <span class="dir">config/</span>                          <span class="comment"># settings.yaml, .env templates</span>
+│   ├── <span class="dir">data/</span>                            <span class="comment"># pendle_db.py + alchemy client + schema migrations</span>
+│   ├── <span class="dir">execution/</span>                       <span class="comment"># PendleSafeExecutor + on-chain TX logic</span>
+│   │   ├── <span class="key">safe_executor.py</span>             <span class="comment"># 🔑 withdraw_morpho / deposit_morpho_partial / execute_transaction</span>
+│   │   └── <span class="file">__init__.py</span>
+│   ├── <span class="dir">analytics/</span>                        <span class="comment"># APY/risk/spread analysis</span>
+│   ├── <span class="dir">risk/</span>                            <span class="comment"># risk engine v2</span>
+│   │   ├── <span class="dir">engine/</span>                       <span class="comment"># decision.py, regime classifier</span>
+│   │   ├── <span class="dir">analyzers/</span>                    <span class="comment"># technical indicators</span>
+│   │   ├── <span class="dir">collectors/</span>                   <span class="comment"># data ingestion</span>
+│   │   └── <span class="dir">storage/</span>                     <span class="comment"># historical risk_metrics</span>
+│   └── <span class="file">__init__.py</span>
+├── <span class="key">pendle_api.py</span>                        <span class="comment"># 73k bytes · FastAPI :8002 · /recommendations, /exec, /approve, /markets, /portfolio</span>
+├── <span class="dir">venv/</span>                                <span class="comment"># Python 3.11 virtualenv</span>
+├── <span class="dir">logs/</span>                                 <span class="comment"># agent.log rotation diária</span>
+├── <span class="dir">recommendations/</span>                     <span class="comment"># backup diário de recs em JSON</span>
+├── <span class="dir">scripts/</span>                              <span class="comment"># utility shells + SQL queries debug</span>
+└── <span class="dir">.claude/</span>                              <span class="comment"># Claude Code agent config (AGENTS.md + plans)</span>
+
+/home/dollarup/apps/dollarup-mvp/backend/              <span class="comment"># backend DollarUp · workers que alimentam o agente</span>
+├── <span class="dir">app/</span>
+│   ├── <span class="dir">routers/</span>                          <span class="comment"># FastAPI routes :8001</span>
+│   │   ├── <span class="key">nexo_balance.py</span>              <span class="comment"># 🔑 HOTFIX-2026-07-03 · GET /nexo/balance (Alchemy)</span>
+│   │   ├── <span class="key">pendle_positions.py</span>         <span class="comment"># posições PT agregadas p/ dashboard</span>
+│   │   ├── <span class="key">morpho_pendle_capital.py</span>     <span class="comment"># admin /admin/morpho-to-pendle-capital (emergência)</span>
+│   │   └── <span class="file">(outros 14 routers)</span>
+│   └── <span class="key">main.py</span>                          <span class="comment"># FastAPI mount (8001)</span>
+├── <span class="dir">workers/</span>                             <span class="comment"># PM2 workers · orquestração</span>
+│   ├── <span class="key">automation_SAFE.py</span>            <span class="comment"># 🔑 PIX → OKX (94%) → Arbitrum (360s ciclo)</span>
+│   ├── <span class="key">real_distribution.py</span>          <span class="comment"># 🔑 snapshot/delta + distribute_safe_now (Nexo+Merpho)</span>
+│   ├── <span class="key">safe_executor.py</span>              <span class="comment"># 🔑 Safe multisig TX · root-owned</span>
+│   ├── <span class="key">okx_allocator_worker.py</span>        <span class="comment"># buffer OKX trading</span>
+│   ├── <span class="key">withdrawal_worker.py</span>           <span class="comment"># route_withdrawal_v3 3-tier</span>
+│   ├── <span class="key">rebalance_worker.py</span>            <span class="comment"># FROZEN_PROTOCOLS=pendle,nexo (alerts only)</span>
+│   ├── <span class="file">safe_snapshot.json</span>           <span class="comment"># last_safe_usdt_balance (persistido)</span>
+│   └── <span class="file">.env</span>                         <span class="comment"># 600 perms · secrets (OKX, SAFE_ADDRESS, RPC)</span>
+├── <span class="key">pendle_integration.py</span>                <span class="comment"># EOA-level pendle ops (legacy)</span>
+└── <span class="key">logs/</span>                                <span class="comment"># automation.log · 22MB rotation</span>
+
+/var/www/dollarup.io/                              <span class="comment"># frontend estático (www-data owned)</span>
+├── <span class="key">pendle.html</span>                           <span class="comment"># 115k · dashboard agente (7 abas + Chart)</span>
+├── <span class="key">monitor.html</span>                          <span class="comment"># 71k · monitor geral DollarUp</span>
+├── <span class="file">index.html</span>                            <span class="comment"># homepage pública</span>
+└── <span class="file">.bak_*</span>                                <span class="comment"># 8+ backups pendurados de cada redesign</span>
+</pre>
+  </div>
+
+  <h3>Service runtime no servidor</h3>
+  <table>
+    <tr><th>Serviço</th><th>Tipo</th><th>Porta</th><th>Comando</th></tr>
+    <tr><td><strong>pendle-agent.service</strong></td><td>systemd</td><td>—</td><td><code>python3 /agent/main.py</code> · loop</td></tr>
+    <tr><td><strong>pendle-api.service</strong></td><td>systemd</td><td>8002</td><td>uvicorn pendle_api:app</td></tr>
+    <tr><td><strong>dollarup-backend</strong></td><td>pm2 id 1</td><td>8001</td><td>uvicorn app.main:app</td></tr>
+    <tr><td><strong>dollarup-safe</strong></td><td>pm2 id 2</td><td>—</td><td>automation_SAFE loop</td></tr>
+    <tr><td><strong>okx-allocator</strong></td><td>pm2 id 4</td><td>—</td><td>buffer OKX</td></tr>
+    <tr><td><strong>rebalance-worker</strong></td><td>pm2 id 3</td><td>—</td><td>FROZEN PROTOCOLS</td></tr>
+    <tr><td><strong>withdrawal-worker</strong></td><td>pm2 id 5</td><td>—</td><td>route_withdrawal_v3</td></tr>
+    <tr><td><strong>monitor-worker</strong></td><td>pm2 id 6</td><td>—</td><td>dashboard data collector</td></tr>
+  </table>
+
+  <h3 style="margin-top:32px">Princípios de organização</h3>
+  <ul>
+    <li><strong>Backups <code>*.bak_*</code> ao lado do arquivo:</strong> hot-fix imediato, rollback em segundos.</li>
+    <li><strong>Root vs dollarup ownership:</strong> arquivos críticos (<code>safe_executor.py</code>, <code>.env</code>, <code>main.py</code>) são root-owned e só mutáveis via sudo. <code>workers/</code> é dollarup-owned para hotfix rápido.</li>
+    <li><strong><code>worker_NN/</code> prefix:</strong> qualquer arquivo worker começa com prefixo numérico de ordem cronológica, evitando condições de corrida em imports.</li>
+    <li><strong>HOTFIX naming:</strong> <code>HOTFIX-YYYY-MM-DD-&lt;short&gt;.md</code> em <code>/home/dollarup/AUDIT-REPORTS/</code>. Cada hotfix documenta causa-raiz, fix, validação.</li>
+    <li><strong>logs/ rotation:</strong> <code>pm2-logrotate</code> ativa · diariamente gera novo arquivo, mantém últimos 7 dias.</li>
+  </ul>
+
+</section>
+
+<footer>
+  <span>DollarUp — Pendle Agent v5.6.0-TDYM · 2026-07-03</span>
+  <span>Documentação técnica · offline-readable</span>
+</footer>
+
+</div>
+
+<script>
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'default',
+  themeVariables: {
+    fontFamily: "'Outfit', sans-serif",
+    primaryColor: '#f7f5f0',
+    primaryTextColor: '#14171e',
+    primaryBorderColor: '#c97b3f',
+    lineColor: '#968d7d',
+    secondaryColor: '#ffffff',
+    tertiaryColor: '#efe9da',
+    mainBkg: '#ffffff',
+    nodeBorder: '#c97b3f',
+    clusterBkg: '#f7f5f0',
+    clusterBorder: '#e9e3d6',
+    titleColor: '#2f6f5e',
+    edgeLabelBackground: '#ffffff'
+  },
+  flowchart: { curve: 'basis', padding: 12 }
+});
+</script>
+
+</body>
+</html>
